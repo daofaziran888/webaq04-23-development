@@ -1,3 +1,58 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>现场路线图册</title></head>
-<body><nav><a href="/">返回工作台</a></nav><main><h1>现场路线图册</h1><p>北岭步道 · 三段观察路线</p><button id="open">查看沿线剖面</button><section id="profile" aria-live="polite"></section></main><script type="module" src="./desk.js"></script></body></html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>现场路线图册</title>
+  </head>
+  <body>
+    <nav><a href="/">返回工作台</a></nav>
+    <main class="atlas-page">
+      <header class="atlas-head">
+        <div>
+          <h1>现场路线图册</h1>
+          <p>北岭步道 · 三段观察路线（北坡 / 山脊 / 东谷）</p>
+        </div>
+        <div class="net-box">
+          <span id="net-status" class="net-pill" data-testid="net-status">联网中</span>
+          <button id="net-toggle" class="btn" type="button" data-testid="net-toggle">模拟断网</button>
+        </div>
+      </header>
+
+      <p id="desk-message" class="desk-message" role="status" data-testid="desk-message"></p>
+
+      <section class="atlas-card">
+        <h2>1. 选择沿线剖面</h2>
+        <div id="segment-picker" class="segment-picker" role="radiogroup" aria-label="选择沿线剖面"></div>
+      </section>
+
+      <section class="atlas-card">
+        <h2>2. 按需查阅（联网）</h2>
+        <p class="hint">首次打开图册、未请求离线交付时，仍可在此按需查看线上当前版剖面。</p>
+        <button id="online-view" class="btn" type="button" data-testid="online-view">在线查阅所选剖面</button>
+      </section>
+
+      <section class="atlas-card">
+        <h2>3. 离线交付</h2>
+        <p class="hint">选中山脊后请求离线交付，取得回执；可逐段下载、中断，并凭原回执恢复同一版。</p>
+        <div class="action-row">
+          <button id="request-delivery" class="btn primary" type="button" data-testid="request-delivery">请求离线交付</button>
+          <button id="interrupt-download" class="btn" type="button" data-testid="interrupt-download" disabled>中断下载</button>
+          <button id="resume-download" class="btn primary" type="button" data-testid="resume-download" disabled>按回执恢复下载</button>
+        </div>
+        <div id="receipt-box" class="receipt-box" data-testid="receipt-box" hidden></div>
+        <div id="download-list" class="download-list" data-testid="download-list"></div>
+      </section>
+
+      <section class="atlas-card">
+        <h2>4. 离线查阅（断网核对）</h2>
+        <p class="hint">断网后只读取已完成交付的冻结剖面；未完成任何交付时可查路线为 0 段。</p>
+        <button id="offline-view" class="btn" type="button" data-testid="offline-view">离线查阅剖面</button>
+        <p class="offline-count">当前可查路线：<strong data-testid="offline-count" id="offline-count">0</strong> 段</p>
+      </section>
+
+      <section id="profile" class="atlas-card profile-card" aria-live="polite" hidden></section>
+    </main>
+    <script type="module" src="/desk.js"></script>
+  </body>
+</html>
